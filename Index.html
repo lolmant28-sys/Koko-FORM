@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Form</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+form {
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+input, select, button {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #74ebd5;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4ecdc4;
+}
+
+#success {
+    display: none;
+    font-size: 20px;
+    color: green;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Registration Form</h1>
+
+<form id="myForm">
+    <input name="name" placeholder="Name" required>
+    <input name="phone" placeholder="Phone">
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <input name="dob" type="date" required>
+
+    <select name="gender">
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select>
+
+    <button type="submit">Submit</button>
+</form>
+
+<div id="success">✅ Submitted successfully!</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbyY_LgPWgwZyO-mrhXMVPRpS5BkW8HigsH8qNbyJVVAkDokCKVle7RAuV73j9dm407C/exec";
+
+const form = document.getElementById('myForm');
+const success = document.getElementById('success');
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    fetch(scriptURL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: new FormData(form)
+    });
+
+    form.reset();
+    form.style.display = "none";
+    success.style.display = "block";
+});
+</script>
+
+</body>
+</html>
